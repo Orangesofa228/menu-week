@@ -82,3 +82,5 @@ footer { text-align: center; padding: 25px; color: #9c8790; font-size: 12px; }
   .section-heading { gap: 8px; }
   h2 { font-size: 26px; }
 }
+/* У каждой карточки своя локальная фотография блюда */
+.dish img { object-position: center; background: #fff0f4; }
