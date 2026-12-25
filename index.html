@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Розовое меню — планировщик блюд</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">ВАША НЕДЕЛЯ ВКУСНЕЕ</span>
+      <h1>Розовое меню <span>♡</span></h1>
+      <p>Подберите разнообразные блюда на неделю — с рецептами, временем и примерной стоимостью.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel filters-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ШАГ 1</span>
+          <h2>Настроим ваше меню</h2>
+          <p>Отметьте продукты, которые не используете, и задайте предпочтения.</p>
+        </div>
+        <span class="heart">♡</span>
+      </div>
+
+      <form id="filtersForm">
+        <div class="field">
+          <label for="exclude">Какие продукты не едите?</label>
+          <input id="exclude" type="text" placeholder="Например: грибы, рыба, орехи — через запятую">
+          <small>Можно перечислить любые ингредиенты.</small>
+        </div>
+
+        <div class="field">
+          <label>Предпочтения в питании</label>
+          <div class="chips">
+            <label><input type="checkbox" name="pref" value="vegetarian"> Вегетарианское</label>
+            <label><input type="checkbox" name="pref" value="vegan"> Веганское</label>
+            <label><input type="checkbox" name="pref" value="high-protein"> Больше белка</label>
+            <label><input type="checkbox" name="pref" value="quick"> Быстрые блюда</label>
+            <label><input type="checkbox" name="pref" value="budget"> Экономно</label>
+            <label><input type="checkbox" name="pref" value="gluten-free"> Без глютена</label>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="budgetType">Бюджет</label>
+            <select id="budgetType">
+              <option value="week">На неделю</option>
+              <option value="day">На день</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Сумма, р</label>
+            <input id="budget" type="number" min="10" max="5000" value="100" required>
+          </div>
+          <div class="field">
+            <label for="guests">Количество человек</label>
+            <input id="guests" type="number" min="1" max="30" value="2" required>
+          </div>
+          <div class="field">
+            <label for="difficulty">Сложность</label>
+            <select id="difficulty">
+              <option value="any">Любая</option>
+              <option value="Легко">Легко</option>
+              <option value="Средне">Средне</option>
+              <option value="Сложно">Сложно</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="maxTime">Максимум времени на блюдо</label>
+            <select id="maxTime">
+              <option value="30">До 30 минут</option>
+              <option value="45" selected>До 45 минут</option>
+              <option value="60">До 60 минут</option>
+              <option value="90">До 90 минут</option>
+              <option value="999">Не важно</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mealsPerDay">Блюд в день</label>
+            <select id="mealsPerDay">
+              <option value="2">2 блюда</option>
+              <option value="3" selected>3 блюда</option>
+              <option value="4">4 блюда</option>
+              <option value="5">5 блюд</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-btn" type="submit">Составить меню на 7 дней <span>→</span></button>
+      </form>
+    </section>
+
+    <section id="results" class="results-section" hidden>
+      <div class="results-top">
+        <div>
+          <span class="eyebrow">ШАГ 2</span>
+          <h2>Ваше меню на неделю</h2>
+          <p id="summary"></p>
+        </div>
+        <button id="regenerate" class="secondary-btn" type="button">Обновить меню ↻</button>
+      </div>
+      <div id="weekMenu" class="week-menu"></div>
+      <p class="disclaimer">Стоимость ориентировочная и зависит от магазина и сезона. Перед приготовлением проверьте состав продуктов и возможные аллергены. Это демонстрационный генератор: рецепты собираются из шаблонов и ингредиентов, а не проверяются поваром.</p>
+    </section>
+  </main>
+
+  <footer>Сделано с любовью к вкусной еде <span>♡</span></footer>
+</body>
+</html>

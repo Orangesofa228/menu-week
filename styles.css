@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --pink: #e98eaa;
+  --pink-dark: #c85f83;
+  --pink-pale: #fff0f4;
+  --pink-soft: #fbe0e8;
+  --ink: #46343b;
+  --muted: #8d7b82;
+  --white: #fff;
+  --line: #f1dce3;
+  --shadow: 0 16px 45px rgba(153, 81, 107, .09);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background: #fff9fb;
+  font-family: 'DM Sans', sans-serif;
+}
+.hero {
+  background: linear-gradient(120deg, #f8dce5, #fff4f7 62%, #fce8ee);
+  padding: 58px 22px 72px; text-align: center;
+}
+.hero-inner { max-width: 760px; margin: auto; }
+.eyebrow { color: var(--pink-dark); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+h1, h2, h3 { margin: 10px 0; }
+h1 { font: 700 clamp(38px, 7vw, 64px) 'Playfair Display', serif; }
+h1 span, footer span, .heart { color: var(--pink-dark); }
+.hero p { color: #806d75; font-size: 16px; line-height: 1.6; margin: 12px auto 0; max-width: 560px; }
+.container { width: min(1050px, calc(100% - 32px)); margin: -30px auto 60px; position: relative; }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: clamp(22px, 4vw, 38px); }
+.section-heading, .results-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+h2 { font: 700 30px 'Playfair Display', serif; }
+.section-heading p, .results-top p { color: var(--muted); margin: 7px 0 24px; line-height: 1.5; }
+.heart { font-size: 34px; }
+.field { margin-bottom: 21px; }
+.field > label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 9px; }
+input[type="text"], input[type="number"], select {
+  width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid var(--line);
+  border-radius: 11px; background: #fffdfd; color: var(--ink); font: inherit; outline: none;
+}
+input:focus, select:focus { border-color: var(--pink); box-shadow: 0 0 0 3px #fbe7ed; }
+small { display: block; color: #a18e95; margin-top: 7px; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.chips label { display: flex; align-items: center; gap: 7px; background: var(--pink-pale); border: 1px solid #f7dce5; padding: 9px 12px; border-radius: 30px; font-size: 12px; cursor: pointer; }
+.chips input { accent-color: var(--pink-dark); }
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+.primary-btn, .secondary-btn { border: 0; border-radius: 12px; padding: 14px 20px; font: 700 14px 'DM Sans'; cursor: pointer; transition: .2s; }
+.primary-btn { width: 100%; color: white; background: linear-gradient(100deg, #df7f9e, #eea2b8); box-shadow: 0 8px 20px #e9a1b64d; margin-top: 5px; }
+.primary-btn:hover { transform: translateY(-2px); filter: brightness(1.02); }
+.primary-btn span { margin-left: 8px; }
+.results-section { margin-top: 42px; }
+.results-top { align-items: center; margin-bottom: 18px; }
+.results-top h2 { margin-bottom: 0; }
+.results-top p { margin-bottom: 0; }
+.secondary-btn { background: white; border: 1px solid var(--line); color: var(--pink-dark); white-space: nowrap; }
+.day-card { background: white; border: 1px solid var(--line); border-radius: 18px; margin: 16px 0; overflow: hidden; box-shadow: 0 8px 28px #a95f7810; }
+.day-heading { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--pink-pale); }
+.day-heading h3 { font: 700 21px 'Playfair Display'; margin: 0; }
+.day-total { font-size: 12px; color: var(--pink-dark); font-weight: 700; }
+.dish-list { padding: 4px 18px; }
+.dish { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid #f5e9ed; }
+.dish:last-child { border-bottom: 0; }
+.dish img { width: 150px; height: 130px; object-fit: cover; border-radius: 13px; background: var(--pink-pale); }
+.dish-type { color: var(--pink-dark); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.dish h4 { font: 700 20px 'Playfair Display'; margin: 4px 0 7px; }
+.meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.meta span { background: #fff3f6; color: #8b6875; border-radius: 20px; padding: 5px 8px; font-size: 11px; }
+.recipe details { border-top: 1px solid #f5e9ed; padding-top: 9px; }
+.recipe summary { color: var(--pink-dark); font-size: 12px; font-weight: 700; cursor: pointer; }
+.recipe-content { font-size: 13px; line-height: 1.55; color: #75656b; }
+.recipe-content ul, .recipe-content ol { padding-left: 19px; }
+.disclaimer { font-size: 11px; line-height: 1.6; color: #a08d94; margin: 18px 3px; }
+footer { text-align: center; padding: 25px; color: #9c8790; font-size: 12px; }
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: repeat(2, 1fr); }
+  .results-top { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .dish { grid-template-columns: 1fr; gap: 11px; }
+  .dish img { width: 100%; height: 185px; }
+  .section-heading { gap: 8px; }
+  h2 { font-size: 26px; }
+}
